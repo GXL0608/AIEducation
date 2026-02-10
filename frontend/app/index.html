@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 原生教育系统</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>AI 原生教育系统</h1>
+      <p>双轨学习：应试提分 + 能力构建，10 角色代理协同。</p>
+      <p><a class="nav-link" href="/product.html">进入主产品驾驶舱</a></p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>0) 主产品流程（推荐）</h2>
+        <label>姓名 <input id="flowName" value="张三" /></label>
+        <label>目标 <input id="flowTarget" value="高考提分 + 科研能力提升" /></label>
+        <label>每周学习小时 <input id="flowWeeklyHours" type="number" min="1" value="12" /></label>
+        <label>项目名 <input id="flowProjectName" value="AI 原生教育主流程项目" /></label>
+        <label>Sprint 数 <input id="flowSprintCount" type="number" min="1" max="8" value="2" /></label>
+        <label>每日任务上限 <input id="flowDailyMaxItems" type="number" min="1" max="20" value="5" /></label>
+        <button id="flowStartBtn">一键启动主流程</button>
+        <label>学习者 ID <input id="flowLearnerId" /></label>
+        <button id="flowGetBtn">查询流程状态</button>
+
+        <label>推进参数 - 学科
+          <select id="flowSubject">
+            <option value="math">数学</option>
+            <option value="english">英语</option>
+          </select>
+        </label>
+        <label>推进参数 - 学科提问 <input id="flowMessage" value="我今天优先练什么题型？" /></label>
+        <label>推进参数 - 科研主题 <input id="flowTopic" value="AI 导师系统效果评估" /></label>
+        <label>推进参数 - 科研阶段
+          <select id="flowResearchStage">
+            <option value="problem">problem</option>
+            <option value="literature">literature</option>
+            <option value="method" selected>method</option>
+            <option value="writing">writing</option>
+          </select>
+        </label>
+        <label>推进参数 - 数学分数 <input id="flowScoreMath" type="number" min="0" max="100" value="82" /></label>
+        <label>推进参数 - 英语分数 <input id="flowScoreEnglish" type="number" min="0" max="100" value="78" /></label>
+        <label>推进参数 - 科研分数 <input id="flowScoreResearch" type="number" min="0" max="100" value="74" /></label>
+        <button id="flowAdvanceBtn">推进下一步</button>
+        <pre id="flowResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>1) 创建学习者</h2>
+        <label>姓名 <input id="name" value="张三" /></label>
+        <label>目标 <input id="target" value="高考数学提分 + 科研训练" /></label>
+        <label>每周学习小时 <input id="weekly_hours" type="number" value="12" min="1" /></label>
+        <button id="createLearnerBtn">创建</button>
+        <pre id="learnerResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>2) 生成学习计划</h2>
+        <label>学习者 ID <input id="learnerIdPlan" /></label>
+        <button id="planBtn">生成计划</button>
+        <pre id="planResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>3) 学科导师对话</h2>
+        <label>学习者 ID <input id="learnerIdTutor" /></label>
+        <label>学科
+          <select id="subject">
+            <option value="math">数学</option>
+            <option value="english">英语</option>
+          </select>
+        </label>
+        <label>问题 <input id="tutorMessage" value="怎么提高函数题正确率？" /></label>
+        <button id="tutorBtn">发送</button>
+        <pre id="tutorResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>4) 科研导师</h2>
+        <label>学习者 ID <input id="learnerIdMentor" /></label>
+        <label>课题主题 <input id="topic" value="AI 在教育中的个性化路径" /></label>
+        <label>阶段
+          <select id="stage">
+            <option value="problem">问题定义</option>
+            <option value="literature">文献梳理</option>
+            <option value="method">方法设计</option>
+            <option value="writing">论文写作</option>
+          </select>
+        </label>
+        <button id="mentorBtn">获取建议</button>
+        <pre id="mentorResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>5) 提交评估</h2>
+        <label>学习者 ID <input id="learnerIdEval" /></label>
+        <label>数学分数 <input id="scoreMath" type="number" min="0" max="100" value="82" /></label>
+        <label>英语分数 <input id="scoreEnglish" type="number" min="0" max="100" value="76" /></label>
+        <button id="evalBtn">提交</button>
+        <pre id="evalResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>6) 学习仪表盘</h2>
+        <label>学习者 ID <input id="learnerIdDashboard" /></label>
+        <button id="dashboardBtn">加载</button>
+        <pre id="dashboardResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>7) 高压审查门禁</h2>
+        <label>发布 ID <input id="releaseId" value="release_mvp_001" /></label>
+        <label>测试通过 <input id="checkTests" type="checkbox" checked /></label>
+        <label>P0 清零 <input id="checkP0" type="checkbox" checked /></label>
+        <label>回滚就绪 <input id="checkRollback" type="checkbox" checked /></label>
+        <label>可观测就绪 <input id="checkObs" type="checkbox" checked /></label>
+        <button id="reviewBtn">审查</button>
+        <pre id="reviewResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>8) 团队构建运行（Run）</h2>
+        <label>项目名 <input id="runProjectName" value="AI 原生教育系统" /></label>
+        <label>目标 <input id="runObjective" value="生成可交付的完整方案并通过审查门禁" /></label>
+        <label>最大审查轮次 <input id="runRounds" type="number" min="1" max="5" value="2" /></label>
+        <label>强制失败一次（演示打回） <input id="runForceReject" type="checkbox" /></label>
+        <button id="runBuildBtn">执行 Run</button>
+        <label>Run ID <input id="runIdQuery" /></label>
+        <button id="runGetBtn">查询 Run</button>
+        <pre id="runResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>9) 生成 Sprint Backlog</h2>
+        <label>项目名 <input id="backlogProjectName" value="AI 原生教育系统" /></label>
+        <label>Sprint 数 <input id="backlogSprintCount" type="number" min="1" max="8" value="2" /></label>
+        <button id="backlogCreateBtn">生成 Backlog</button>
+        <label>Backlog ID <input id="backlogIdQuery" /></label>
+        <button id="backlogGetBtn">查询 Backlog</button>
+        <pre id="backlogResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>10) 生成 Daily Plan</h2>
+        <label>Backlog ID <input id="dailyBacklogId" /></label>
+        <label>日期(YYYY-MM-DD) <input id="dailyDate" placeholder="默认今天" /></label>
+        <label>最多任务数 <input id="dailyMaxItems" type="number" min="1" max="20" value="5" /></label>
+        <button id="dailyCreateBtn">生成 Daily Plan</button>
+        <label>Daily Plan ID <input id="dailyPlanIdQuery" /></label>
+        <button id="dailyGetBtn">查询 Daily Plan</button>
+        <pre id="dailyResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>11) 更新 Backlog 任务状态</h2>
+        <label>Backlog ID <input id="statusBacklogId" /></label>
+        <label>Item ID <input id="statusItemId" /></label>
+        <label>状态
+          <select id="statusValue">
+            <option value="todo">todo</option>
+            <option value="doing">doing</option>
+            <option value="done">done</option>
+            <option value="blocked">blocked</option>
+          </select>
+        </label>
+        <button id="statusUpdateBtn">更新状态</button>
+        <pre id="statusResult"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

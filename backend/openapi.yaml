@@ -1,0 +1,524 @@
+openapi: 3.0.3
+info:
+  title: AI Education API
+  version: 0.2.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Server is healthy
+  /api/v1/learners:
+    post:
+      summary: Create a learner profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, target, weekly_hours]
+              properties:
+                name:
+                  type: string
+                target:
+                  type: string
+                weekly_hours:
+                  type: number
+                exam_track:
+                  type: boolean
+                project_track:
+                  type: boolean
+      responses:
+        "201":
+          description: Learner created
+  /api/v1/auth/register:
+    post:
+      summary: Register a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                target:
+                  type: string
+                weekly_hours:
+                  type: number
+      responses:
+        "201":
+          description: User registered
+  /api/v1/auth/login:
+    post:
+      summary: Login user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: User logged in
+  /api/v1/auth/profile/{user_id}:
+    get:
+      summary: Get user profile
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User profile
+  /api/v1/auth/profile/update:
+    post:
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id]
+              properties:
+                user_id:
+                  type: string
+                name:
+                  type: string
+                target:
+                  type: string
+                weekly_hours:
+                  type: number
+      responses:
+        "200":
+          description: User profile updated
+  /api/v1/learning-plan/generate:
+    post:
+      summary: Generate personalized learning plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id]
+              properties:
+                learner_id:
+                  type: string
+                target:
+                  type: string
+                weekly_hours:
+                  type: number
+      responses:
+        "200":
+          description: Plan generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan_id:
+                    type: string
+                  tasks:
+                    type: array
+                    items:
+                      type: object
+  /api/v1/tutor/session:
+    post:
+      summary: Start or continue AI tutor session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id, subject, message]
+              properties:
+                learner_id:
+                  type: string
+                subject:
+                  type: string
+                  enum: [math, english]
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Tutor response
+  /api/v1/research/mentor:
+    post:
+      summary: Research mentor guidance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id, topic, stage]
+              properties:
+                learner_id:
+                  type: string
+                topic:
+                  type: string
+                stage:
+                  type: string
+                  enum: [problem, literature, method, writing]
+      responses:
+        "200":
+          description: Guidance response
+  /api/v1/evaluation/submit:
+    post:
+      summary: Submit learning evaluation scores
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id, scores]
+              properties:
+                learner_id:
+                  type: string
+                scores:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      subject:
+                        type: string
+                      score:
+                        type: number
+      responses:
+        "200":
+          description: Evaluation accepted
+  /api/v1/dashboard/{learner_id}:
+    get:
+      summary: Learner dashboard
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dashboard metrics
+  /api/v1/records/{learner_id}:
+    get:
+      summary: Get learner records timeline and summaries
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Learning records
+  /api/v1/subscription/plans:
+    get:
+      summary: List available subscription plans
+      responses:
+        "200":
+          description: Subscription plans
+  /api/v1/subscription/checkout:
+    post:
+      summary: Create subscription checkout order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, plan_code]
+              properties:
+                user_id:
+                  type: string
+                plan_code:
+                  type: string
+                billing_cycle:
+                  type: string
+      responses:
+        "200":
+          description: Checkout created
+  /api/v1/subscription/activate:
+    post:
+      summary: Activate subscription (placeholder)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, order_id]
+              properties:
+                user_id:
+                  type: string
+                order_id:
+                  type: string
+      responses:
+        "200":
+          description: Subscription activated
+  /api/v1/review/gate-check:
+    post:
+      summary: Release gate check by reviewer agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [release_id, checks]
+              properties:
+                release_id:
+                  type: string
+                checks:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        "200":
+          description: Gate decision
+  /api/v1/system/build-run:
+    post:
+      summary: Execute one full multi-agent build run
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_name:
+                  type: string
+                objective:
+                  type: string
+                checks:
+                  type: object
+                max_rounds:
+                  type: integer
+      responses:
+        "200":
+          description: Build run created
+  /api/v1/system/build-run/{run_id}:
+    get:
+      summary: Get build run details
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Build run details
+  /api/v1/system/backlog/generate:
+    post:
+      summary: Generate sprint backlog
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                project_name:
+                  type: string
+                sprint_count:
+                  type: integer
+      responses:
+        "200":
+          description: Backlog generated
+  /api/v1/system/backlog/{backlog_id}:
+    get:
+      summary: Get backlog details
+      parameters:
+        - name: backlog_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Backlog details
+  /api/v1/system/backlog/item-status:
+    post:
+      summary: Update backlog item status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [backlog_id, item_id, status]
+              properties:
+                backlog_id:
+                  type: string
+                item_id:
+                  type: string
+                status:
+                  type: string
+                  enum: [todo, doing, done, blocked]
+      responses:
+        "200":
+          description: Status updated
+  /api/v1/system/daily-plan/create:
+    post:
+      summary: Create daily execution plan from backlog
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [backlog_id]
+              properties:
+                backlog_id:
+                  type: string
+                day:
+                  type: string
+                max_items:
+                  type: integer
+      responses:
+        "200":
+          description: Daily plan created
+  /api/v1/system/daily-plan/{plan_id}:
+    get:
+      summary: Get daily execution plan
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Daily plan details
+  /api/v1/product-flow/start:
+    post:
+      summary: Start main product flow in one call
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, target, weekly_hours]
+              properties:
+                name:
+                  type: string
+                target:
+                  type: string
+                weekly_hours:
+                  type: number
+                project_name:
+                  type: string
+                sprint_count:
+                  type: integer
+                max_daily_items:
+                  type: integer
+                exam_track:
+                  type: boolean
+                project_track:
+                  type: boolean
+      responses:
+        "200":
+          description: Main flow started
+  /api/v1/product-flow/advance:
+    post:
+      summary: Advance main product flow by one stage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id]
+              properties:
+                learner_id:
+                  type: string
+                subject:
+                  type: string
+                message:
+                  type: string
+                topic:
+                  type: string
+                research_stage:
+                  type: string
+                scores:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        "200":
+          description: Flow advanced
+  /api/v1/product-flow/advance-auto:
+    post:
+      summary: Auto-advance main product flow until done
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id]
+              properties:
+                learner_id:
+                  type: string
+      responses:
+        "200":
+          description: Flow auto-advanced
+  /api/v1/product-flow/{learner_id}:
+    get:
+      summary: Get main product flow state
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Flow state
+  /api/v1/product-flow/{learner_id}/overview:
+    get:
+      summary: Get productized overview for main flow
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product flow overview
+  /api/v1/product-flow/{learner_id}/events:
+    get:
+      summary: Get product flow events timeline
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product flow events

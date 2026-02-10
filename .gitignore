@@ -1,0 +1,6 @@
+outputs/
+__pycache__/
+*.pyc
+data/*.json
+frontend/toc-web/node_modules/
+frontend/toc-web/dist/

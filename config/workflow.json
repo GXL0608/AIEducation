@@ -1,0 +1,44 @@
+{
+  "name": "AI Education System Build Workflow",
+  "phases": [
+    {
+      "id": "phase_1",
+      "name": "定义阶段",
+      "roles": ["pm", "systems_strategist", "competitive_analyst"],
+      "outputs": ["PRD 草案", "策略蓝图", "竞品差异化结论"]
+    },
+    {
+      "id": "phase_2",
+      "name": "设计阶段",
+      "roles": ["fullstack_architect", "algorithm_engineer"],
+      "outputs": ["架构设计", "算法方案", "接口契约草案"]
+    },
+    {
+      "id": "phase_3",
+      "name": "研发阶段",
+      "roles": ["backend_engineer", "frontend_engineer"],
+      "outputs": ["后端服务", "前端应用", "联调记录"]
+    },
+    {
+      "id": "phase_4",
+      "name": "验证阶段",
+      "roles": ["qa_engineer", "chief_reviewer"],
+      "outputs": ["测试报告", "审查结论", "打回或放行"]
+    },
+    {
+      "id": "phase_5",
+      "name": "交付阶段",
+      "roles": ["delivery_experience", "pm", "chief_reviewer"],
+      "outputs": ["交付包", "上线验收报告", "下一轮迭代项"]
+    }
+  ],
+  "review_gate": {
+    "owner": "chief_reviewer",
+    "rules": [
+      "任何核心假设未验证 => 打回",
+      "任何 P0 缺陷未关闭 => 打回",
+      "任何指标不可观测 => 打回",
+      "任何发布回滚方案缺失 => 打回"
+    ]
+  }
+}

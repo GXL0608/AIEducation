@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主产品驾驶舱</title>
+    <link rel="stylesheet" href="/product.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>主产品流程驾驶舱</h1>
+        <p>一键启动 -> 智能推进 -> 风险预警 -> 结果复盘</p>
+      </div>
+      <a class="back-link" href="/">返回操作台</a>
+    </header>
+
+    <main class="grid">
+      <section class="panel control">
+        <h2>流程启动</h2>
+        <label>姓名 <input id="name" value="张三" /></label>
+        <label>目标 <input id="target" value="高考提分 + 科研能力提升" /></label>
+        <label>每周学习小时 <input id="weeklyHours" type="number" min="1" value="12" /></label>
+        <label>项目名 <input id="projectName" value="主产品流程项目" /></label>
+        <label>Sprint 数 <input id="sprintCount" type="number" min="1" max="8" value="2" /></label>
+        <label>每日任务上限 <input id="dailyMaxItems" type="number" min="1" max="20" value="5" /></label>
+        <button id="startBtn">启动主流程</button>
+
+        <h2>推进参数</h2>
+        <label>学习者 ID <input id="learnerId" /></label>
+        <label>学科
+          <select id="subject">
+            <option value="math">math</option>
+            <option value="english">english</option>
+          </select>
+        </label>
+        <label>学科提问 <input id="message" value="我今天优先练什么题型？" /></label>
+        <label>科研主题 <input id="topic" value="AI 导师系统效果评估" /></label>
+        <label>科研阶段
+          <select id="researchStage">
+            <option value="problem">problem</option>
+            <option value="literature">literature</option>
+            <option value="method" selected>method</option>
+            <option value="writing">writing</option>
+          </select>
+        </label>
+        <label>数学分 <input id="scoreMath" type="number" min="0" max="100" value="82" /></label>
+        <label>英语分 <input id="scoreEnglish" type="number" min="0" max="100" value="78" /></label>
+        <label>科研分 <input id="scoreResearch" type="number" min="0" max="100" value="74" /></label>
+        <div class="button-row">
+          <button id="nextBtn">推进一步</button>
+          <button id="autoBtn">自动推进到完成</button>
+        </div>
+        <button id="refreshBtn">刷新总览</button>
+      </section>
+
+      <section class="panel">
+        <h2>流程进度</h2>
+        <div class="progress-wrap">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="progressLabel" class="meta">等待启动</div>
+        <div id="kpis" class="kpis"></div>
+        <h3>阶段状态</h3>
+        <div id="stages" class="stage-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>风险与建议</h2>
+        <h3>风险提示</h3>
+        <ul id="risks" class="list"></ul>
+        <h3>下一步建议</h3>
+        <ul id="recommendations" class="list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>事件时间线</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="panel full">
+        <h2>调试输出</h2>
+        <pre id="raw"></pre>
+      </section>
+    </main>
+
+    <script src="/product.js"></script>
+  </body>
+</html>
